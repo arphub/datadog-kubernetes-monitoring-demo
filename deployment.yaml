@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: flask-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: flask-app
+
+  template:
+    metadata:
+      labels:
+        app: flask-app
+
+    spec:
+      containers:
+      - name: flask-app
+        image: flask-dd-demo
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 5050
+
+        env:
+        - name: DD_AGENT_HOST
+          value: datadog-agent.datadog.svc.cluster.local
+
+        - name: DD_TRACE_AGENT_PORT
+          value: "8126"
+
+        - name: DD_SERVICE
+          value: flask-app
+
+        - name: DD_ENV
+          value: dev
+
+        - name: DD_VERSION
+          value: "1.0"
